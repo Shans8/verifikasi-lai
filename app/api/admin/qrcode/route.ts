@@ -19,10 +19,11 @@ export async function GET(request: Request) {
       )
     }
 
-    // Use Vercel URL in production, NEXTAUTH_URL in development, or fallback to localhost
-    const baseUrl = process.env.VERCEL_URL 
-      ? `https://${process.env.VERCEL_URL}`
-      : process.env.NEXTAUTH_URL || 'http://localhost:3000'
+    // Priority: Custom domain > Vercel URL > NEXTAUTH_URL > localhost
+    const baseUrl = process.env.NEXT_PUBLIC_APP_URL
+      || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null)
+      || process.env.NEXTAUTH_URL 
+      || 'http://localhost:3000'
     const verificationUrl = `${baseUrl}/verifikasi/${code}`
     
     const qrCodeDataUrl = await QRCode.toDataURL(verificationUrl, {
