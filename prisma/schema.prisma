@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// LAI (Laporan Auditor Independen) Record
+model LaiRecord {
+  id                String   @id @default(uuid())
+  code              String   @unique // Unique verification code
+  namaKap           String   // Nama KAP (audit firm)
+  namaKlien         String   // Client company name
+  periodeStart      String   // Period start date
+  periodeEnd        String   // Period end date
+  noLai             String   // LAI number
+  tglLai            String   // LAI date
+  apPenanggungJawab String   // Responsible auditor
+  opini             String   // Audit opinion (WTP, WDP, etc)
+  totalAset         String   // Total assets
+  labaRugiBersih    String   // Net profit/loss
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Admin user for dashboard access
+model Admin {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String   // Hashed password
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
