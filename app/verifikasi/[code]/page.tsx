@@ -48,7 +48,7 @@ export default function VerifikasiPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen bg-[#c1c1c1] flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-600 mx-auto mb-4"></div>
           <p className="text-gray-600">Memuat data...</p>
@@ -59,7 +59,7 @@ export default function VerifikasiPage() {
 
   if (error || !record) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
+      <div className="min-h-screen bg-[#c1c1c1] flex items-center justify-center">
         <div className="p-8 text-center max-w-md">
           <div className="text-red-500 text-5xl mb-4">⚠️</div>
           <h1 className="text-2xl font-bold text-gray-800 mb-2">Data Tidak Ditemukan</h1>
@@ -82,63 +82,57 @@ export default function VerifikasiPage() {
   })
 
   return (
-    <div className="min-h-screen bg-white py-8 px-4">
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-screen bg-[#c1c1c1] py-4">
+      {/* Container dengan margin yang disesuaikan */}
+      <div className="bg-white rounded shadow-lg mx-0 my-4 p-4 md:mx-4 md:my-4 md:p-8">
+        
         {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="font-bold text-base mb-1">KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</h1>
-          <h2 className="font-bold text-base mb-1">DIREKTORAT JENDERAL STABILITAS DAN PENGEMBANGAN SEKTOR KEUANGAN</h2>
-          <h3 className="font-bold text-base mb-6">DIREKTOR PEMBINAAN DAN PENGAWASAN PROFESI KEUANGAN</h3>
+        <div className="text-center font-bold text-xl border-b border-[#989898] pb-2">
+          <div>KEMENTERIAN KEUANGAN REPUBLIK INDONESIA</div>
+          <div>DIREKTORAT JENDERAL STABILITAS DAN PENGEMBANGAN SEKTOR KEUANGAN</div>
+          <div>DIREKTOR PEMBINAAN DAN PENGAWASAN PROFESI KEUANGAN</div>
+        </div>
+
+        {/* Content */}
+        <div className="p-2">
+          {/* Content Header */}
+          <div className="my-3 mx-3">
+            Laporan Auditor Independen <span className="font-bold italic">telah terdaftar</span> pada aplikasi Pelita di Direktorat Pembinaan dan Pengawasan Profesi Keuangan dengan informasi sebagai berikut:
+          </div>
           
-          <div className="mt-8">
-            <p className="text-base leading-relaxed">
-              Laporan Auditor Independen telah terdaftar pada aplikasi Pelita di Direktorat Pembinaan dan Pengawasan Profesi Keuangan
-            </p>
-            <p className="text-base mt-4">dengan informasi sebagai berikut:</p>
+          {/* Data Section */}
+          <div className="space-y-0">
+            <DataRow label="A. Nama KAP" value={record.namaKap} />
+            <DataRow label="B. Nama Klien" value={record.namaKlien} />
+            <DataRow 
+              label="C. Periode" 
+              value={`${record.periodeStart} s.d. ${record.periodeEnd}`} 
+            />
+            <DataRow label="D. No. LAI" value={record.noLai} />
+            <DataRow label="E. Tgl. LAI" value={record.tglLai} />
+            <DataRow label="F. AP Penanggungjawab" value={record.apPenanggungJawab} />
+            <DataRow label="G. Opini" value={record.opini} />
+            <DataRow label="H. Total Aset" value={record.totalAset} />
+            <DataRow label="I. Laba/Rugi Bersih" value={record.labaRugiBersih} />
+          </div>
+
+          {/* Disclaimer */}
+          <div className="p-4 italic text-sm mt-4">
+            &ldquo;Disclaimer: Semua informasi dalam QR Code dibuat oleh KAP yang bersangkutan, DPPPK tidak bertanggung jawab atas kesalahan informasi yang disampaikan KAP.&ldquo;
           </div>
         </div>
 
-        {/* Data */}
-        <div className="mb-8">
-          <table className="w-full">
-            <tbody>
-              <DataRow label="A. Nama KAP" value={record.namaKap} />
-              <DataRow label="B. Nama Klien" value={record.namaKlien} />
-              <DataRow 
-                label="C. Periode" 
-                value={`${record.periodeStart} s.d. ${record.periodeEnd}`} 
-              />
-              <DataRow label="D. No. LAI" value={record.noLai} />
-              <DataRow label="E. Tgl. LAI" value={record.tglLai} />
-              <DataRow label="F. AP Penanggungjawab" value={record.apPenanggungJawab} />
-              <DataRow label="G. Opini" value={record.opini} />
-              <DataRow label="H. Total Aset" value={record.totalAset} />
-              <DataRow label="I. Laba/Rugi Bersih" value={record.labaRugiBersih} />
-            </tbody>
-          </table>
-        </div>
-
-        {/* Disclaimer */}
-        <div className="mb-8 text-sm italic">
-          <p>
-            &quot;Disclaimer: Semua informasi dalam QR Code dibuat oleh KAP yang bersangkutan, 
-            DPPPK tidak bertanggung jawab atas kesalahan informasi yang disampaikan KAP.&quot;
-          </p>
-        </div>
-
-        {/* Contact */}
-        <div className="text-center text-sm mb-8">
-          <p className="mb-4">
+        {/* Footer */}
+        <div className="border-t border-[#989898] font-bold text-sm pt-2">
+          <div className="px-4 text-center mb-2">
             Untuk informasi lebih lanjut silahkan hubungi (021) 3505112 atau email ke{' '}
-            <a href="mailto:kemenkeu.prime@kemenkeu.go.id" className="text-blue-600 underline">
+            <a href="mailto:kemenkeu.prime@kemenkeu.go.id" className="text-blue-600 hover:underline">
               kemenkeu.prime@kemenkeu.go.id
             </a>
-          </p>
-        </div>
-
-        {/* Footer */}
-        <div className="text-center text-xs text-gray-600">
-          <p>dibuat oleh sistem pada hari {currentDate} jam {currentTime}</p>
+          </div>
+          <div className="px-4 text-center pt-8 text-xs">
+            dibuat oleh sistem pada hari {currentDate} jam {currentTime}
+          </div>
         </div>
       </div>
     </div>
@@ -147,10 +141,18 @@ export default function VerifikasiPage() {
 
 function DataRow({ label, value }: { label: string; value: string }) {
   return (
-    <tr className="align-top">
-      <td className="py-2 pr-4 whitespace-nowrap">{label}</td>
-      <td className="py-2 pr-2">:</td>
-      <td className="py-2">{value}</td>
-    </tr>
+    <>
+      {/* Desktop Layout */}
+      <div className="hidden md:block clear-both min-h-[30px]">
+        <div className="float-left w-48">{label}</div>
+        <div className="float-left">: {value}</div>
+      </div>
+
+      {/* Mobile Layout */}
+      <div className="md:hidden p-1">
+        <div className="w-full font-bold p-1">{label}</div>
+        <div className="w-full p-1 ml-5">{value}</div>
+      </div>
+    </>
   )
 }
