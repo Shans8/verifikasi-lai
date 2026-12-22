@@ -90,31 +90,30 @@ export async function GET(request: Request) {
       `
     }
 
-    // Nomor ditampilkan di bawah QR Code
-    const numberElement = number
-      ? `
-        <text
-          x="150"
-          y="340"
-          text-anchor="middle"
-          font-family="Arial, sans-serif"
-          font-size="28"
-          font-weight="bold"
-          fill="#1565C0"
-          letter-spacing="2"
-        >${number}</text>
-      `
-      : ''
+        // Nomor berada di bawah QR Code
+        const numberElement = number
+          ? `
+            <text
+              x="150"
+              y="326"
+              text-anchor="middle"
+              font-family="Arial, sans-serif"
+              font-size="28"
+              font-weight="bold"
+              fill="#1565C0"
+              letter-spacing="2"
+            >${number}</text>
+          `
+          : ''
 
-    // SVG akhir: QR, logo, dan nomor
-    const finalSvg = `
+      const finalSvg = `
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="300"
-        height="360"
-        viewBox="0 0 300 360"
+        height="345"
+        viewBox="0 0 300 345"
       >
-        <rect width="300" height="360" fill="#FFFFFF"/>
+        <rect width="300" height="345" fill="#FFFFFF"/>
 
         <image
           x="0"
