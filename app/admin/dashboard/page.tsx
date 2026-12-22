@@ -606,11 +606,11 @@ function QrCodeModal({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="flex justify-center items-center w-full">
           {qrCodes.map((item) => (
             <div
               key={item.number}
-              className="border border-gray-200 rounded-xl p-4 text-center"
+              className="border border-gray-200 rounded-xl p-4 text-center w-full max-w-sm mx-auto"
             >
               <h4 className="text-lg font-bold text-blue-700 mb-3">
                 Nomor {item.number}
@@ -619,7 +619,7 @@ function QrCodeModal({
               <img
                 src={item.qrCode}
                 alt={`QR Code ${item.number}`}
-                className="mx-auto mb-4 w-full max-w-[300px] h-auto"
+                className="mx-auto mb-4 w-full max-w-[300px] h-auto object-contain"
               />
 
               <p className="text-xs text-gray-500 mb-2">
