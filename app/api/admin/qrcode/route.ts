@@ -20,10 +20,18 @@ export async function GET(request: Request) {
 
     const { searchParams } = new URL(request.url)
     const code = searchParams.get('code')
+    const number = searchParams.get('number') || ''
 
     if (!code) {
       return NextResponse.json(
         { error: 'Code parameter required' },
+        { status: 400 }
+      )
+    }
+
+    if (number && !/^\d{5}$/.test(number)) {
+      return NextResponse.json(
+        { error: 'Number must contain exactly 5 digits' },
         { status: 400 }
       )
     }
@@ -36,25 +44,28 @@ export async function GET(request: Request) {
       process.env.NEXTAUTH_URL ||
       'http://localhost:3000'
 
-    const verificationUrl = `${baseUrl}/verifikasi/${encodeURIComponent(code)}`
+    const verificationUrl =
+      `${baseUrl}/verifikasi/${encodeURIComponent(code)}`
 
-
-    // Membuat QR Code dasar dalam format SVG
+    // Generate QR Code berwarna biru
     const qrSvg = await QRCode.toString(verificationUrl, {
       type: 'svg',
       width: 300,
       margin: 3,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#000000',
+        dark: '#1565C0',
         light: '#FFFFFF',
       },
     })
 
-    let qrCodeDataUrl =
-      `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString('base64')}`
+    // Embed SVG QR secara utuh agar ukuran dan posisi terjaga
+    const qrBase64 = Buffer
+      .from(qrSvg)
+      .toString('base64')
 
-    // Memuat logo
+    let logoElement = ''
+
     const logoPath = path.join(
       process.cwd(),
       'public',
@@ -66,51 +77,67 @@ export async function GET(request: Request) {
       const logoBuffer = fs.readFileSync(logoPath)
       const logoBase64 = logoBuffer.toString('base64')
 
-      // Ambil isi SVG QR Code tanpa mengubah ukuran dan koordinatnya
-      const svgContent = qrSvg
-        .replace(/<\?xml[^>]*\?>/g, '')
-        .replace(/<svg[^>]*>/, '')
-        .replace(/<\/svg>/, '')
-
-      // Tambahkan logo tepat di tengah QR Code
-      const finalSvg = `
-        <svg xmlns="http://www.w3.org/2000/svg"
-             xmlns:xlink="http://www.w3.org/1999/xlink"
-             width="300"
-             height="300"
-             viewBox="0 0 300 300">
-
-          ${svgContent}
-
-          <rect
-            x="114"
-            y="114"
-            width="72"
-            height="72"
-            rx="12"
-            fill="#FFFFFF"
-          />
-
-          <image
-            x="119"
-            y="119"
-            width="62"
-            height="62"
-            href="data:image/png;base64,${logoBase64}"
-            preserveAspectRatio="xMidYMid meet"
-          />
-
-        </svg>
+      // Logo tanpa kotak putih tambahan
+      logoElement = `
+        <image
+          x="114"
+          y="114"
+          width="72"
+          height="72"
+          href="data:image/png;base64,${logoBase64}"
+          preserveAspectRatio="xMidYMid meet"
+        />
       `
-
-      qrCodeDataUrl =
-        `data:image/svg+xml;base64,${Buffer.from(finalSvg).toString('base64')}`
     }
 
+    // Nomor ditampilkan di bawah QR Code
+    const numberElement = number
+      ? `
+        <text
+          x="150"
+          y="340"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="28"
+          font-weight="bold"
+          fill="#1565C0"
+          letter-spacing="2"
+        >${number}</text>
+      `
+      : ''
+
+    // SVG akhir: QR, logo, dan nomor
+    const finalSvg = `
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="300"
+        height="360"
+        viewBox="0 0 300 360"
+      >
+        <rect width="300" height="360" fill="#FFFFFF"/>
+
+        <image
+          x="0"
+          y="0"
+          width="300"
+          height="300"
+          href="data:image/svg+xml;base64,${qrBase64}"
+        />
+
+        ${logoElement}
+        ${numberElement}
+      </svg>
+    `
+
+    const qrCodeDataUrl =
+      `data:image/svg+xml;base64,${Buffer
+        .from(finalSvg)
+        .toString('base64')}`
 
     return NextResponse.json({
       qrCode: qrCodeDataUrl,
       url: verificationUrl,
+      number,
     })
 
   } catch (error) {

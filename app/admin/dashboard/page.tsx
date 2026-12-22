@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -20,13 +21,22 @@ interface LaiRecord {
   createdAt: string
 }
 
+interface QrCodeItem {
+  code: string
+  number: string
+  url: string
+  qrCode: string
+}
+
 export default function AdminDashboard() {
   const router = useRouter()
+
   const [records, setRecords] = useState<LaiRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editingRecord, setEditingRecord] = useState<LaiRecord | null>(null)
-  const [qrCode, setQrCode] = useState<{ code: string; url: string; qrCode: string } | null>(null)
+  const [qrCodes, setQrCodes] = useState<QrCodeItem[] | null>(null)
+  const [qrLoading, setQrLoading] = useState(false)
 
   useEffect(() => {
     fetchRecords()
@@ -35,10 +45,16 @@ export default function AdminDashboard() {
   async function fetchRecords() {
     try {
       const response = await fetch('/api/admin/lai')
+
       if (response.status === 401) {
         router.push('/admin/login')
         return
       }
+
+      if (!response.ok) {
+        throw new Error('Gagal mengambil data LAI')
+      }
+
       const data = await response.json()
       setRecords(data)
     } catch (error) {
@@ -63,19 +79,53 @@ export default function AdminDashboard() {
 
       if (response.ok) {
         fetchRecords()
+      } else {
+        alert('Gagal menghapus data LAI.')
       }
     } catch (error) {
       console.error('Error deleting record:', error)
+      alert('Terjadi kesalahan saat menghapus data.')
     }
   }
 
+  // Generate dua QR Code dengan nomor berbeda
   async function generateQrCode(code: string) {
+    setQrLoading(true)
+
     try {
-      const response = await fetch(`/api/admin/qrcode?code=${code}`)
-      const data = await response.json()
-      setQrCode({ code, ...data })
+      const numbers = ['00466', '00469']
+
+      const results = await Promise.all(
+        numbers.map(async (number) => {
+          const response = await fetch(
+            `/api/admin/qrcode?code=${encodeURIComponent(code)}&number=${number}`
+          )
+
+          const data = await response.json()
+
+          if (!response.ok) {
+            throw new Error(data.error || `Gagal membuat QR ${number}`)
+          }
+
+          return {
+            code,
+            number,
+            url: data.url,
+            qrCode: data.qrCode,
+          }
+        })
+      )
+
+      setQrCodes(results)
     } catch (error) {
-      console.error('Error generating QR code:', error)
+      console.error('Error generating QR codes:', error)
+      alert(
+        error instanceof Error
+          ? error.message
+          : 'Gagal membuat QR Code.'
+      )
+    } finally {
+      setQrLoading(false)
     }
   }
 
@@ -95,7 +145,10 @@ export default function AdminDashboard() {
       {/* Header */}
       <header className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard - Verifikasi LAI</h1>
+          <h1 className="text-2xl font-bold text-gray-900">
+            Admin Dashboard - Verifikasi LAI
+          </h1>
+
           <button
             onClick={handleLogout}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
@@ -108,7 +161,10 @@ export default function AdminDashboard() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Actions */}
         <div className="mb-6 flex justify-between items-center">
-          <h2 className="text-xl font-semibold text-gray-800">LAI Records ({records.length})</h2>
+          <h2 className="text-xl font-semibold text-gray-800">
+            LAI Records ({records.length})
+          </h2>
+
           <button
             onClick={() => {
               setEditingRecord(null)
@@ -137,10 +193,10 @@ export default function AdminDashboard() {
         )}
 
         {/* QR Code Modal */}
-        {qrCode && (
+        {qrCodes && (
           <QrCodeModal
-            qrCode={qrCode}
-            onClose={() => setQrCode(null)}
+            qrCodes={qrCodes}
+            onClose={() => setQrCodes(null)}
           />
         )}
 
@@ -153,60 +209,80 @@ export default function AdminDashboard() {
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Klien
                   </th>
+
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     KAP
                   </th>
+
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Periode
                   </th>
+
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Opini
                   </th>
+
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     No. LAI
                   </th>
+
                   <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
+
               <tbody className="bg-white divide-y divide-gray-200">
                 {records.map((record) => (
                   <tr key={record.id} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm font-medium text-gray-900">{record.namaKlien}</div>
+                      <div className="text-sm font-medium text-gray-900">
+                        {record.namaKlien}
+                      </div>
                     </td>
+
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <div className="text-sm text-gray-500">{record.namaKap}</div>
+                      <div className="text-sm text-gray-500">
+                        {record.namaKap}
+                      </div>
                     </td>
+
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm text-gray-500">
                         {record.periodeStart} - {record.periodeEnd}
                       </div>
                     </td>
+
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
                         {record.opini}
                       </span>
                     </td>
+
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {record.noLai}
                     </td>
+
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <button
-                        onClick={() => window.open(`/verifikasi/${record.code}`, '_blank')}
+                        onClick={() =>
+                          window.open(`/verifikasi/${record.code}`, '_blank')
+                        }
                         className="text-blue-600 hover:text-blue-900 mr-3"
                         title="View"
                       >
                         👁️
                       </button>
+
                       <button
                         onClick={() => generateQrCode(record.code)}
-                        className="text-purple-600 hover:text-purple-900 mr-3"
+                        disabled={qrLoading}
+                        className="text-purple-600 hover:text-purple-900 mr-3 disabled:opacity-50"
                         title="QR Code"
                       >
                         📱
                       </button>
+
                       <button
                         onClick={() => {
                           setEditingRecord(record)
@@ -217,6 +293,7 @@ export default function AdminDashboard() {
                       >
                         ✏️
                       </button>
+
                       <button
                         onClick={() => handleDelete(record.id)}
                         className="text-red-600 hover:text-red-900"
@@ -264,6 +341,7 @@ function RecordForm({
     totalAset: record?.totalAset || '',
     labaRugiBersih: record?.labaRugiBersih || '',
   })
+
   const [loading, setLoading] = useState(false)
 
   async function handleSubmit(e: React.FormEvent) {
@@ -273,7 +351,9 @@ function RecordForm({
     try {
       const url = '/api/admin/lai'
       const method = record ? 'PUT' : 'POST'
-      const body = record ? { id: record.id, ...formData } : formData
+      const body = record
+        ? { id: record.id, ...formData }
+        : formData
 
       const response = await fetch(url, {
         method,
@@ -283,9 +363,13 @@ function RecordForm({
 
       if (response.ok) {
         onSuccess()
+      } else {
+        const data = await response.json()
+        alert(data.error || 'Gagal menyimpan data LAI.')
       }
     } catch (error) {
       console.error('Error saving record:', error)
+      alert('Terjadi kesalahan saat menyimpan data.')
     } finally {
       setLoading(false)
     }
@@ -299,7 +383,11 @@ function RecordForm({
             <h3 className="text-xl font-bold text-gray-900">
               {record ? 'Edit Record' : 'Tambah Record Baru'}
             </h3>
-            <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-2xl">
+
+            <button
+              onClick={onClose}
+              className="text-gray-400 hover:text-gray-600 text-2xl"
+            >
               ×
             </button>
           </div>
@@ -310,11 +398,14 @@ function RecordForm({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Nama KAP <span className="text-red-500">*</span>
                 </label>
+
                 <input
                   type="text"
                   required
                   value={formData.namaKap}
-                  onChange={(e) => setFormData({ ...formData, namaKap: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, namaKap: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   placeholder="Nama Kantor Akuntan Publik"
                 />
@@ -324,11 +415,14 @@ function RecordForm({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Nama Klien <span className="text-red-500">*</span>
                 </label>
+
                 <input
                   type="text"
                   required
                   value={formData.namaKlien}
-                  onChange={(e) => setFormData({ ...formData, namaKlien: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, namaKlien: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   placeholder="Nama Perusahaan Klien"
                 />
@@ -337,14 +431,18 @@ function RecordForm({
               <DateInput
                 label="Periode Start"
                 value={formData.periodeStart}
-                onChange={(value) => setFormData({ ...formData, periodeStart: value })}
+                onChange={(value) =>
+                  setFormData({ ...formData, periodeStart: value })
+                }
                 required
               />
 
               <DateInput
                 label="Periode End"
                 value={formData.periodeEnd}
-                onChange={(value) => setFormData({ ...formData, periodeEnd: value })}
+                onChange={(value) =>
+                  setFormData({ ...formData, periodeEnd: value })
+                }
                 required
               />
 
@@ -352,11 +450,14 @@ function RecordForm({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   No. LAI <span className="text-red-500">*</span>
                 </label>
+
                 <input
                   type="text"
                   required
                   value={formData.noLai}
-                  onChange={(e) => setFormData({ ...formData, noLai: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, noLai: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   placeholder="00975/2.0342/AU.2/05/0993-1/1/XII/2024"
                 />
@@ -365,7 +466,9 @@ function RecordForm({
               <DateInput
                 label="Tgl. LAI"
                 value={formData.tglLai}
-                onChange={(value) => setFormData({ ...formData, tglLai: value })}
+                onChange={(value) =>
+                  setFormData({ ...formData, tglLai: value })
+                }
                 required
               />
 
@@ -373,11 +476,17 @@ function RecordForm({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   AP Penanggung Jawab <span className="text-red-500">*</span>
                 </label>
+
                 <input
                   type="text"
                   required
                   value={formData.apPenanggungJawab}
-                  onChange={(e) => setFormData({ ...formData, apPenanggungJawab: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      apPenanggungJawab: e.target.value,
+                    })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   placeholder="Nama Akuntan Publik"
                 />
@@ -387,9 +496,12 @@ function RecordForm({
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   Opini <span className="text-red-500">*</span>
                 </label>
+
                 <select
                   value={formData.opini}
-                  onChange={(e) => setFormData({ ...formData, opini: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, opini: e.target.value })
+                  }
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
                 >
                   <option value="WTP">WTP (Wajar Tanpa Pengecualian)</option>
@@ -402,7 +514,9 @@ function RecordForm({
               <MoneyInput
                 label="Total Aset"
                 value={formData.totalAset}
-                onChange={(value) => setFormData({ ...formData, totalAset: value })}
+                onChange={(value) =>
+                  setFormData({ ...formData, totalAset: value })
+                }
                 required
                 placeholder="46.785.378.216"
               />
@@ -410,7 +524,9 @@ function RecordForm({
               <MoneyInput
                 label="Laba/Rugi Bersih"
                 value={formData.labaRugiBersih}
-                onChange={(value) => setFormData({ ...formData, labaRugiBersih: value })}
+                onChange={(value) =>
+                  setFormData({ ...formData, labaRugiBersih: value })
+                }
                 required
                 placeholder="3.693.556.442"
               />
@@ -422,8 +538,13 @@ function RecordForm({
                 disabled={loading}
                 className="flex-1 bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:bg-gray-400"
               >
-                {loading ? 'Menyimpan...' : record ? 'Update' : 'Simpan'}
+                {loading
+                  ? 'Menyimpan...'
+                  : record
+                    ? 'Update'
+                    : 'Simpan'}
               </button>
+
               <button
                 type="button"
                 onClick={onClose}
@@ -441,47 +562,79 @@ function RecordForm({
 
 // QR Code Modal Component
 function QrCodeModal({
-  qrCode,
+  qrCodes,
   onClose,
 }: {
-  qrCode: { code: string; url: string; qrCode: string }
+  qrCodes: QrCodeItem[]
   onClose: () => void
 }) {
+  function downloadQrCode(item: QrCodeItem) {
+    const link = document.createElement('a')
+
+    link.href = item.qrCode
+    link.download = `qr-code-${item.number}-${item.code}.svg`
+
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+      <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6">
         <div className="flex justify-between items-center mb-6">
-          <h3 className="text-xl font-bold text-gray-900">QR Code</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600 text-2xl">
+          <h3 className="text-xl font-bold text-gray-900">
+            QR Code Verifikasi LAI
+          </h3>
+
+          <button
+            onClick={onClose}
+            className="text-gray-400 hover:text-gray-600 text-2xl"
+          >
             ×
           </button>
         </div>
 
-        <div className="text-center">
-          <img src={qrCode.qrCode} alt="QR Code" className="mx-auto mb-4" />
-          <p className="text-sm text-gray-600 mb-2">Verification URL:</p>
-          <p className="text-xs bg-gray-100 p-2 rounded break-all font-mono">{qrCode.url}</p>
-          
-          <div className="mt-4 space-y-2">
-            <button
-              onClick={() => {
-                const link = document.createElement('a')
-                link.href = qrCode.qrCode
-                link.download = `qr-code-${qrCode.code}.png`
-                link.click()
-              }}
-              className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {qrCodes.map((item) => (
+            <div
+              key={item.number}
+              className="border border-gray-200 rounded-xl p-4 text-center"
             >
-              Download QR Code
-            </button>
-            <button
-              onClick={() => navigator.clipboard.writeText(qrCode.url)}
-              className="w-full bg-gray-200 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
-            >
-              Copy URL
-            </button>
-          </div>
+              <h4 className="text-lg font-bold text-blue-700 mb-3">
+                Nomor {item.number}
+              </h4>
+
+              <img
+                src={item.qrCode}
+                alt={`QR Code ${item.number}`}
+                className="mx-auto mb-4 w-full max-w-[300px] h-auto"
+              />
+
+              <p className="text-xs text-gray-500 mb-2">
+                URL Verifikasi
+              </p>
+
+              <p className="text-xs bg-gray-100 p-2 rounded break-all font-mono mb-4">
+                {item.url}
+              </p>
+
+              <button
+                onClick={() => downloadQrCode(item)}
+                className="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Download QR {item.number}
+              </button>
+            </div>
+          ))}
         </div>
+
+        <button
+          onClick={onClose}
+          className="w-full mt-6 bg-gray-200 text-gray-700 py-2 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+        >
+          Tutup
+        </button>
       </div>
     </div>
   )
