@@ -612,17 +612,17 @@ function QrCodeModal({
               key={item.number}
               className="border border-gray-200 rounded-xl p-4 text-center w-full max-w-sm mx-auto"
             >
-              <div className="flex flex-col items-center gap-0">
-                  <h4 className="text-2xl font-bold text-blue-700 mb-0">
-                    {item.number}
-                  </h4>
+              <div className="flex flex-col items-center">
+                <h4 className="text-2xl font-bold text-blue-700 leading-none mb-[-12px] z-10">
+                  {item.number}
+                </h4>
 
-                  <img
-                    src={item.qrCode}
-                    alt={`QR Code ${item.number}`}
-                    className="mx-auto w-full max-w-[300px] h-auto object-contain"
-                  />
-                </div>
+                <img
+                  src={item.qrCode}
+                  alt={`QR Code ${item.number}`}
+                  className="mx-auto w-full max-w-[300px] h-auto object-contain"
+                />
+              </div>
 
               <p className="text-xs text-gray-500 mb-2">
                 URL Verifikasi
