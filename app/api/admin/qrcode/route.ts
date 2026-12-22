@@ -54,7 +54,7 @@ export async function GET(request: Request) {
       margin: 0,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#1565C0',
+        dark: '#005FAC',
         light: '#FFFFFF',
       },
     })
