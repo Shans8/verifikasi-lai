@@ -55,7 +55,7 @@ body {
   font-weight: 700;
   font-size: 20px;
   line-height: 1.4;
-  border-bottom: 2px solid #989898;
+  border-bottom: 3px solid #989898;
   padding: 0.5em;
 }
 
@@ -103,7 +103,7 @@ body {
 }
 
 .footer {
-  border-top: 1px solid #989898;
+  border-top: 3px solid #989898;
   font-size: 14px;
   font-weight: 700;
   padding: 0.5em;
