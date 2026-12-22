@@ -80,8 +80,8 @@ export async function GET(request: Request) {
       // Logo tanpa kotak putih tambahan
       logoElement = `
         <image
-          x="114"
-          y="114"
+          x="125"
+          y="125"
           width="50"
           height="50"
           href="data:image/png;base64,${logoBase64}"
