@@ -82,8 +82,8 @@ export async function GET(request: Request) {
         <image
           x="114"
           y="114"
-          width="72"
-          height="72"
+          width="50"
+          height="50"
           href="data:image/png;base64,${logoBase64}"
           preserveAspectRatio="xMidYMid meet"
         />
