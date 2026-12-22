@@ -1,26 +1,20 @@
+
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
 :root {
-  --background: #ffffff;
+  --background: #c1c1c1;
   --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: 'Roboto', Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-/* Pengaturan dasar */
+/* RESET */
 * {
   box-sizing: border-box;
 }
@@ -41,121 +35,194 @@ body {
   min-width: 320px;
 }
 
-/* Container halaman */
+/* CONTAINER UTAMA */
 .page-container {
-  width: 100%;
+  width: calc(100% - 2em);
   max-width: 1100px;
-  margin: 0 auto;
-  padding: 24px;
+  padding: 1em 2em;
   background: #ffffff;
-  min-height: 100vh;
+  color: #171717;
+  margin: 1em auto;
+  border-radius: 4px;
+  box-shadow:
+    0 2px 1px -1px rgb(0 0 0 / 20%),
+    0 1px 1px 0 rgb(0 0 0 / 14%),
+    0 1px 3px 0 rgb(0 0 0 / 12%);
 }
 
-/* Header */
+/* PAKSA WARNA TEKS HITAM */
+.page-container,
+.page-container div,
+.page-container section,
+.page-container header,
+.page-container footer,
+.page-container p,
+.page-container h1,
+.page-container h2,
+.page-container span {
+  color: #171717;
+}
+
+/* HEADER */
 .header {
-  width: 100%;
-  padding: 24px;
   text-align: center;
-  background: #ffffff;
-}
-
-.header h1 {
-  font-size: clamp(22px, 3vw, 32px);
-  font-weight: 700;
-  margin: 0;
-}
-
-/* Konten */
-.content-container {
-  width: 100%;
-  padding: 24px;
-}
-
-.content-header {
-  margin-bottom: 24px;
-}
-
-.content-header h2 {
-  font-size: clamp(18px, 2.5vw, 24px);
-  font-weight: 700;
-}
-
-/* Informasi dan disclaimer */
-.disclaimer-container,
-.explanation-container {
-  width: 100%;
-  padding: 16px;
-  margin-bottom: 20px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
-/* Data */
-.data-container {
-  display: flex;
-  flex-wrap: wrap;
-  width: 100%;
-  padding: 16px 0;
-  border-bottom: 1px solid #e5e7eb;
-  gap: 12px;
-}
-
-.data-title {
-  flex: 0 0 220px;
-  font-weight: 600;
-}
-
-.data-content {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-/* Judul dan isi data */
-.data-title,
-.data-content {
-  font-size: 14px;
+  font-weight: bold;
+  font-size: 20px;
+  color: #171717;
+  border-bottom: 1px solid #989898;
+  padding: 0.5em;
   line-height: 1.6;
 }
 
-.emphasis-text {
-  font-weight: 700;
+/* CONTENT */
+.content-container {
+  padding: 0.5em;
+  color: #171717;
+}
+
+.content-header {
+  margin: 0.75em;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #171717;
+}
+
+/* DATA */
+.data-section {
+  width: 100%;
+  color: #171717;
+}
+
+.data-container {
+  clear: both;
+  width: 100%;
+  padding: 0.4em 0;
+  overflow-wrap: anywhere;
+  color: #171717;
 }
 
 .data-title {
-  color: #374151;
+  font-weight: bold;
+  color: #171717;
 }
 
-/* Footer */
+.data-content {
+  color: #171717;
+  min-width: 0;
+  line-height: 1.6;
+}
+
+/* EMPHASIS */
+.emphasis-text {
+  font-weight: bold;
+  font-style: italic;
+  color: #171717;
+}
+
+/* DISCLAIMER */
+.disclaimer-container {
+  padding: 1em;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #171717;
+}
+
+/* FOOTER */
 .footer {
-  width: 100%;
-  padding: 24px;
-  margin-top: 32px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #989898;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0.5em;
+  margin-top: 1.5em;
+  color: #171717;
 }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  padding: 0 1em;
+  text-align: center;
+  line-height: 1.6;
+  color: #171717;
 }
 
 .footer-generated-content {
-  font-size: 12px;
-  color: #6b7280;
+  padding-top: 2em;
+  font-size: 10px;
+  font-weight: normal;
+  text-align: center;
+  color: #171717;
 }
 
-/* Gambar dan tabel responsif */
+.footer-content a {
+  color: #2563eb;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footer-content a:hover {
+  text-decoration: underline;
+}
+
+/* LOADING */
+.loading-container {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  color: #171717;
+}
+
+.loading-container p {
+  color: #171717;
+}
+
+.loading-spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e5e5e5;
+  border-bottom-color: #555555;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ERROR */
+.error-container {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  color: #171717;
+}
+
+.error-icon {
+  font-size: 48px;
+}
+
+.error-container h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #171717;
+}
+
+.error-container p {
+  color: #171717;
+}
+
+/* GAMBAR DAN TABEL */
 img {
   max-width: 100%;
   height: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
 }
 
 .table-responsive {
@@ -163,63 +230,86 @@ table {
   overflow-x: auto;
 }
 
-/* Tablet dan laptop kecil */
-@media (max-width: 768px) {
-  .page-container {
-    padding: 16px;
-  }
-
-  .content-container {
-    padding: 16px;
-  }
-
-  .header {
-    padding: 18px;
+/* DESKTOP DAN LAPTOP */
+@media screen and (min-width: 40em) {
+  .data-container {
+    display: flex;
+    align-items: flex-start;
+    min-height: 30px;
   }
 
   .data-title {
-    flex-basis: 160px;
+    flex: 0 0 200px;
   }
 
-  .footer-content {
-    flex-direction: column;
-    align-items: flex-start;
+  .data-content {
+    flex: 1;
+  }
+
+  .data-content::before {
+    content: ': ';
   }
 }
 
-/* Smartphone */
-@media (max-width: 480px) {
+/* TABLET DAN SMARTPHONE */
+@media screen and (max-width: 40em) {
   .page-container {
+    width: 100%;
+    min-height: 100vh;
     padding: 10px;
-  }
-
-  .content-container {
-    padding: 12px;
+    margin: 0;
+    border-radius: 0;
   }
 
   .header {
-    padding: 16px 10px;
+    font-size: 14px;
+    padding: 0.75em 0.25em;
+    line-height: 1.5;
+  }
+
+  .content-container {
+    padding: 0.25em;
+  }
+
+  .content-header {
+    margin: 0.75em 0.25em;
+    font-size: 14px;
   }
 
   .data-container {
-    flex-direction: column;
-    gap: 4px;
+    padding: 8px 5px;
   }
 
-  .data-title,
-  .data-content {
-    flex: 1 1 100%;
+  .data-title {
     width: 100%;
-    font-size: 13px;
+    font-weight: bold;
+    padding: 5px;
   }
 
-  .disclaimer-container,
-  .explanation-container {
-    padding: 12px;
+  .data-content {
+    width: 100%;
+    padding: 5px;
+    margin-left: 20px;
+  }
+
+  .data-content::before {
+    content: none;
+  }
+
+  .disclaimer-container {
+    padding: 10px;
     font-size: 13px;
   }
 
   .footer {
-    padding: 16px 10px;
+    font-size: 12px;
+  }
+
+  .footer-content {
+    padding: 0 5px;
+  }
+
+  .footer-generated-content {
+    padding-top: 1.5em;
   }
 }
