@@ -1,6 +1,6 @@
 
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+@import "tailwindcss";
 
 :root {
   --background: #c1c1c1;
@@ -14,13 +14,15 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* RESET */
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
 
 body {
@@ -30,161 +32,140 @@ body {
   color: #171717;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
 }
 
-/* CONTAINER UTAMA */
 .page-container {
-  width: calc(100% - 2em);
-  max-width: 1100px;
   padding: 1em 2em;
   background: #ffffff;
-  color: #171717;
-  margin: 1em auto;
+  margin: 1em;
   border-radius: 4px;
   box-shadow:
     0 2px 1px -1px rgb(0 0 0 / 20%),
     0 1px 1px 0 rgb(0 0 0 / 14%),
     0 1px 3px 0 rgb(0 0 0 / 12%);
-}
-
-/* PAKSA WARNA TEKS HITAM */
-.page-container,
-.page-container div,
-.page-container section,
-.page-container header,
-.page-container footer,
-.page-container p,
-.page-container h1,
-.page-container h2,
-.page-container span {
   color: #171717;
 }
 
-/* HEADER */
+.page-container * {
+  color: inherit;
+}
+
 .header {
   text-align: center;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 20px;
-  color: #171717;
+  line-height: 1.4;
   border-bottom: 1px solid #989898;
   padding: 0.5em;
-  line-height: 1.6;
 }
 
-/* CONTENT */
 .content-container {
   padding: 0.5em;
-  color: #171717;
 }
 
 .content-header {
   margin: 0.75em;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #171717;
+  line-height: 1.5;
 }
 
-/* DATA */
+.emphasis-text {
+  font-weight: 700;
+  font-style: italic;
+}
+
 .data-section {
   width: 100%;
-  color: #171717;
 }
 
 .data-container {
   clear: both;
-  width: 100%;
-  padding: 0.4em 0;
-  overflow-wrap: anywhere;
-  color: #171717;
+  min-height: 30px;
+  line-height: 1.5;
 }
 
 .data-title {
-  font-weight: bold;
-  color: #171717;
+  font-weight: 400;
 }
 
 .data-content {
-  color: #171717;
-  min-width: 0;
-  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-/* EMPHASIS */
-.emphasis-text {
-  font-weight: bold;
-  font-style: italic;
-  color: #171717;
-}
-
-/* DISCLAIMER */
 .disclaimer-container {
   padding: 1em;
   font-style: italic;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #171717;
+  line-height: 1.5;
 }
 
-/* FOOTER */
+.explanation-container {
+  padding: 1em;
+  font-size: 10px;
+}
+
 .footer {
   border-top: 1px solid #989898;
   font-size: 14px;
-  font-weight: bold;
+  font-weight: 700;
   padding: 0.5em;
-  margin-top: 1.5em;
-  color: #171717;
+  line-height: 1.5;
 }
 
 .footer-content {
   padding: 0 1em;
   text-align: center;
-  line-height: 1.6;
-  color: #171717;
+}
+
+.footer-content a {
+  color: #0645ad;
+  text-decoration: underline;
 }
 
 .footer-generated-content {
   padding-top: 2em;
   font-size: 10px;
-  font-weight: normal;
-  text-align: center;
-  color: #171717;
+  font-weight: 400;
 }
 
-.footer-content a {
-  color: #2563eb;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.footer-content a:hover {
-  text-decoration: underline;
-}
-
-/* LOADING */
-.loading-container {
-  min-height: 300px;
+.loading-container,
+.error-container {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 16px;
+  justify-content: center;
+  padding: 24px;
+  background: #c1c1c1;
+  font-family: 'Roboto', serif;
   color: #171717;
 }
 
-.loading-container p {
-  color: #171717;
+.loading-content,
+.error-content {
+  background: #ffffff;
+  padding: 24px 32px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+  text-align: center;
 }
 
 .loading-spinner {
-  width: 48px;
-  height: 48px;
-  border: 4px solid #e5e5e5;
-  border-bottom-color: #555555;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 12px;
+  border: 3px solid #dddddd;
+  border-top-color: #555555;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
+}
+
+.error-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.error-message {
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 @keyframes spin {
@@ -193,57 +174,19 @@ body {
   }
 }
 
-/* ERROR */
-.error-container {
-  min-height: 300px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-  color: #171717;
-}
-
-.error-icon {
-  font-size: 48px;
-}
-
-.error-container h1 {
-  font-size: 24px;
-  font-weight: bold;
-  color: #171717;
-}
-
-.error-container p {
-  color: #171717;
-}
-
-/* GAMBAR DAN TABEL */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-.table-responsive {
-  width: 100%;
-  overflow-x: auto;
-}
-
-/* DESKTOP DAN LAPTOP */
 @media screen and (min-width: 40em) {
   .data-container {
-    display: flex;
-    align-items: flex-start;
+    height: 30px;
     min-height: 30px;
   }
 
   .data-title {
-    flex: 0 0 200px;
+    float: left;
+    width: 200px;
   }
 
   .data-content {
-    flex: 1;
+    float: left;
   }
 
   .data-content::before {
@@ -251,38 +194,36 @@ img {
   }
 }
 
-/* TABLET DAN SMARTPHONE */
 @media screen and (max-width: 40em) {
   .page-container {
-    width: 100%;
-    min-height: 100vh;
-    padding: 10px;
+    padding: 5px;
     margin: 0;
+    min-height: 100vh;
     border-radius: 0;
   }
 
   .header {
-    font-size: 14px;
-    padding: 0.75em 0.25em;
-    line-height: 1.5;
+    font-size: 16px;
+    padding: 0.5em 0.25em;
   }
 
   .content-container {
-    padding: 0.25em;
+    padding: 0.5em 0.25em;
   }
 
   .content-header {
     margin: 0.75em 0.25em;
-    font-size: 14px;
   }
 
   .data-container {
-    padding: 8px 5px;
+    padding: 5px;
+    height: auto;
+    min-height: 0;
   }
 
   .data-title {
     width: 100%;
-    font-weight: bold;
+    font-weight: 700;
     padding: 5px;
   }
 
@@ -293,20 +234,20 @@ img {
   }
 
   .data-content::before {
-    content: none;
+    content: '';
   }
 
   .disclaimer-container {
-    padding: 10px;
-    font-size: 13px;
+    padding: 1em 0.5em;
   }
 
   .footer {
-    font-size: 12px;
+    padding: 0.5em 0.25em;
   }
 
   .footer-content {
-    padding: 0 5px;
+    padding: 0 0.25em;
+    overflow-wrap: anywhere;
   }
 
   .footer-generated-content {
