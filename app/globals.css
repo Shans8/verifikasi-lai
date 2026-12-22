@@ -55,7 +55,8 @@ body {
   font-weight: 700;
   font-size: 20px;
   line-height: 1.4;
-  border-bottom: 1px solid #989898;
+  border-bottom-color: #989898;
+  border-bottom-style: solid;
   padding: 0.5em;
 }
 
