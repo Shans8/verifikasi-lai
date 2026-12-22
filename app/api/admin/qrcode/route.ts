@@ -70,7 +70,7 @@ export async function GET(request: Request) {
       process.cwd(),
       'public',
       'images',
-      'logo-lama.webp'
+      'logo.png'
     )
 
     if (fs.existsSync(logoPath)) {
