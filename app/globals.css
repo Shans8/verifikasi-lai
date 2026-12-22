@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -15,12 +16,207 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
-    --foreground: ;
+    --foreground: #ededed;
   }
+}
+
+/* Pengaturan dasar */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+/* Container halaman */
+.page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  width: 100%;
+  padding: 24px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.header h1 {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Konten */
+.content-container {
+  width: 100%;
+  padding: 24px;
+}
+
+.content-header {
+  margin-bottom: 24px;
+}
+
+.content-header h2 {
+  font-size: clamp(18px, 2.5vw, 24px);
+  font-weight: 700;
+}
+
+/* Informasi dan disclaimer */
+.disclaimer-container,
+.explanation-container {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Data */
+.data-container {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 12px;
+}
+
+.data-title {
+  flex: 0 0 220px;
+  font-weight: 600;
+}
+
+.data-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Judul dan isi data */
+.data-title,
+.data-content {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.emphasis-text {
+  font-weight: 700;
+}
+
+.data-title {
+  color: #374151;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 24px;
+  margin-top: 32px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-generated-content {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Gambar dan tabel responsif */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Tablet dan laptop kecil */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 16px;
+  }
+
+  .content-container {
+    padding: 16px;
+  }
+
+  .header {
+    padding: 18px;
+  }
+
+  .data-title {
+    flex-basis: 160px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Smartphone */
+@media (max-width: 480px) {
+  .page-container {
+    padding: 10px;
+  }
+
+  .content-container {
+    padding: 12px;
+  }
+
+  .header {
+    padding: 16px 10px;
+  }
+
+  .data-container {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .data-title,
+  .data-content {
+    flex: 1 1 100%;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .disclaimer-container,
+  .explanation-container {
+    padding: 12px;
+    font-size: 13px;
+  }
+
+  .footer {
+    padding: 16px 10px;
+  }
 }
