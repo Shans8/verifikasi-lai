@@ -38,6 +38,7 @@ export async function GET(request: Request) {
 
     const verificationUrl = `${baseUrl}/verifikasi/${encodeURIComponent(code)}`
 
+
     // Membuat QR Code dasar dalam format SVG
     const qrSvg = await QRCode.toString(verificationUrl, {
       type: 'svg',
@@ -53,7 +54,7 @@ export async function GET(request: Request) {
     let qrCodeDataUrl =
       `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString('base64')}`
 
-    // Memeriksa apakah logo tersedia
+    // Memuat logo
     const logoPath = path.join(
       process.cwd(),
       'public',
@@ -65,31 +66,47 @@ export async function GET(request: Request) {
       const logoBuffer = fs.readFileSync(logoPath)
       const logoBase64 = logoBuffer.toString('base64')
 
-      // Logo ditampilkan di tengah QR Code
-      const logoSvg = `
+      // Ambil isi SVG QR Code tanpa mengubah ukuran dan koordinatnya
+      const svgContent = qrSvg
+        .replace(/<\?xml[^>]*\?>/g, '')
+        .replace(/<svg[^>]*>/, '')
+        .replace(/<\/svg>/, '')
+
+      // Tambahkan logo tepat di tengah QR Code
+      const finalSvg = `
         <svg xmlns="http://www.w3.org/2000/svg"
              xmlns:xlink="http://www.w3.org/1999/xlink"
-             width="300" height="300"
+             width="300"
+             height="300"
              viewBox="0 0 300 300">
 
-          ${qrSvg.match(/<svg[^>]*>([\s\S]*)<\/svg>/)?.[1] || ''}
+          ${svgContent}
 
-          <rect x="114" y="114"
-                width="72" height="72"
-                rx="12" fill="white"/>
+          <rect
+            x="114"
+            y="114"
+            width="72"
+            height="72"
+            rx="12"
+            fill="#FFFFFF"
+          />
 
           <image
-            x="119" y="119"
-            width="62" height="62"
-            preserveAspectRatio="xMidYMid meet"
+            x="119"
+            y="119"
+            width="62"
+            height="62"
             href="data:image/png;base64,${logoBase64}"
+            preserveAspectRatio="xMidYMid meet"
           />
+
         </svg>
       `
 
       qrCodeDataUrl =
-        `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString('base64')}`
+        `data:image/svg+xml;base64,${Buffer.from(finalSvg).toString('base64')}`
     }
+
 
     return NextResponse.json({
       qrCode: qrCodeDataUrl,
