@@ -197,9 +197,9 @@ body {
 @media screen and (max-width: 40em) {
   .page-container {
     padding: 5px;
-    margin: 0px;
-    min-height: calc(100vh - 2em);
-    min-height: calc(100dvh - 2em);
+    margin: 0.5em;
+    min-height: calc(100vh - 1em);
+    min-height: calc(100dvh - 1em);
     border-radius: 4px;
   }
 
