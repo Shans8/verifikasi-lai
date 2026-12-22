@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -264,10 +263,11 @@ export default function AdminDashboard() {
                     </td>
 
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <button
-                        onClick={() =>
-                          window.open(`/verifikasi/${record.code}`, '_blank')
-                        }
+                     <button
+                        type="button"
+                        onClick={() => {
+                          router.push(`/verifikasi/${record.code}`)
+                        }}
                         className="text-blue-600 hover:text-blue-900 mr-3"
                         title="View"
                       >
