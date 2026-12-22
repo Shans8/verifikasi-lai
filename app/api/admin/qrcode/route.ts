@@ -51,7 +51,7 @@ export async function GET(request: Request) {
     const qrSvg = await QRCode.toString(verificationUrl, {
       type: 'svg',
       width: 300,
-      margin: 3,
+      margin: 0,
       errorCorrectionLevel: 'H',
       color: {
         dark: '#1565C0',
@@ -95,7 +95,7 @@ export async function GET(request: Request) {
           ? `
             <text
               x="150"
-              y="326"
+              y="318"
               text-anchor="middle"
               font-family="Arial, sans-serif"
               font-size="28"
@@ -110,8 +110,8 @@ export async function GET(request: Request) {
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="300"
-        height="345"
-        viewBox="0 0 300 345"
+        height="335"
+        viewBox="0 0 300 335"
       >
         <rect width="300" height="345" fill="#FFFFFF"/>
 
