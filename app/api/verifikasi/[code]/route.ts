@@ -7,10 +7,16 @@ export async function GET(
 ) {
   try {
     const { code } = await params
-    
+
+    console.log('UUID yang dicari:', code)
+
     const record = await prisma.laiRecord.findUnique({
-      where: { code },
+      where: {
+        code: code,
+      },
     })
+
+    console.log('Hasil pencarian:', record)
 
     if (!record) {
       return NextResponse.json(
@@ -22,6 +28,7 @@ export async function GET(
     return NextResponse.json(record)
   } catch (error) {
     console.error('Error fetching LAI record:', error)
+
     return NextResponse.json(
       { error: 'Internal server error' },
       { status: 500 }

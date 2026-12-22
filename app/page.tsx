@@ -33,7 +33,7 @@ export default function Home() {
                 Verifikasi keaslian LAI menggunakan kode QR atau kode verifikasi
               </p>
               <Link
-                href="/verifikasi/c13dd1ab-aa3d-44ff-92a7-a459ba5686e2"
+                href="/verifikasi/dd53243f-a972-4aca-ad9e-7930f568783d"
                 className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
               >
                 Lihat Contoh Verifikasi

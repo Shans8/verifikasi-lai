@@ -8,23 +8,26 @@ async function main() {
   const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'admin123', 10)
   
   const admin = await prisma.admin.upsert({
-    where: { username: process.env.ADMIN_USERNAME || 'admin' },
-    update: {},
-    create: {
-      username: process.env.ADMIN_USERNAME || 'admin',
-      email: process.env.ADMIN_EMAIL || 'admin@kemenkeu.go.id',
-      password: hashedPassword,
-    },
-  })
+  where: { username: process.env.ADMIN_USERNAME || 'admin' },
+  update: {
+    password: hashedPassword,
+    email: process.env.ADMIN_EMAIL || 'admin@gmail.com',
+  },
+  create: {
+    username: process.env.ADMIN_USERNAME || 'admin',
+    email: process.env.ADMIN_EMAIL || 'admin@gmail.com',
+    password: hashedPassword,
+  },
+})
 
   console.log('Admin user created:', { username: admin.username, email: admin.email })
 
   // Create sample LAI record
   const sampleLai = await prisma.laiRecord.upsert({
-    where: { code: 'c13dd1ab-aa3d-44ff-92a7-a459ba5686e2' },
+    where: { code: 'dd53243f-a972-4aca-ad9e-7930f568783d' },
     update: {},
     create: {
-      code: 'c13dd1ab-aa3d-44ff-92a7-a459ba5686e2',
+      code: 'dd53243f-a972-4aca-ad9e-7930f568783d',
       namaKap: 'Danny Sughanda, Drs.',
       namaKlien: 'PT. ANUGRAH NIAGATAMA PERKASA',
       periodeStart: '01/01/2023',
