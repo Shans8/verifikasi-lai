@@ -87,46 +87,57 @@ export default function AdminDashboard() {
     }
   }
 
-  // Generate dua QR Code dengan nomor berbeda
-  async function generateQrCode(code: string) {
-    setQrLoading(true)
+  // Generate dua QR Code dengan nomor berbeda 
+async function generateQrCode(code: string, noLai: string) {
+  setQrLoading(true)
 
-    try {
-      const numbers = ['00466', '00469']
+  try {
+    // Ambil 5 digit pertama dari No. LAI
+    const match = noLai.match(/^(\d{5})\//)
 
-      const results = await Promise.all(
-        numbers.map(async (number) => {
-          const response = await fetch(
-            `/api/admin/qrcode?code=${encodeURIComponent(code)}&number=${number}`
-          )
-
-          const data = await response.json()
-
-          if (!response.ok) {
-            throw new Error(data.error || `Gagal membuat QR ${number}`)
-          }
-
-          return {
-            code,
-            number,
-            url: data.url,
-            qrCode: data.qrCode,
-          }
-        })
-      )
-
-      setQrCodes(results)
-    } catch (error) {
-      console.error('Error generating QR codes:', error)
-      alert(
-        error instanceof Error
-          ? error.message
-          : 'Gagal membuat QR Code.'
-      )
-    } finally {
-      setQrLoading(false)
+    if (!match) {
+      alert('Format No. LAI tidak valid.')
+      return
     }
+
+    const number = match[1]
+
+    if (!['00466', '00469'].includes(number)) {
+      alert(`Nomor QR Code ${number} belum dikonfigurasi.`)
+      return
+    }
+
+    // Generate satu QR Code sesuai nomor LAI
+    const response = await fetch(
+      `/api/admin/qrcode?code=${encodeURIComponent(code)}&number=${number}`
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Gagal membuat QR Code.')
+    }
+
+    setQrCodes([
+      {
+        code,
+        number,
+        url: data.url,
+        qrCode: data.qrCode,
+      },
+    ])
+  } catch (error) {
+    console.error('Error generating QR code:', error)
+    alert(
+      error instanceof Error
+        ? error.message
+        : 'Gagal membuat QR Code.'
+    )
+  } finally {
+    setQrLoading(false)
   }
+}
+
 
   if (loading) {
     return (
@@ -275,7 +286,7 @@ export default function AdminDashboard() {
                       </button>
 
                       <button
-                        onClick={() => generateQrCode(record.code)}
+                        onClick={() => generateQrCode(record.code, record.noLai)}
                         disabled={qrLoading}
                         className="text-purple-600 hover:text-purple-900 mr-3 disabled:opacity-50"
                         title="QR Code"
